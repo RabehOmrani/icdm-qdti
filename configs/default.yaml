@@ -1,0 +1,45 @@
+# Default training hyperparameters, shared across every run in the matrix.
+# These values come from Chapter 7.4 and Table 7.2 of the thesis and are
+# the final selections of the refined grid search of Appendix B.2.
+#
+# Only override values here that differ from the thesis's defaults; the
+# runner applies these as overrides on top of whatever the matrix row
+# specifies, so they act as the framework-wide baseline.
+
+learning_rate: 5.0e-4
+batch_size: 256
+weight_decay: 1.0e-5
+grad_clip: 1.0
+
+max_epochs: 200
+patience: 20
+min_delta: 1.0e-4
+
+dropout: 0.1
+
+# Architecture-level sizes. These are the ones that let the four GNN
+# variants produce embeddings of matching width (64-d for each of drug
+# and protein, concatenated to 128-d before the fusion block).
+gnn_hidden: 128
+gnn_layers: 3
+gnn_heads: 4
+drug_embed_dim: 64
+protein_embed_dim: 64
+protein_max_len: 1000
+protein_vocab_size: 26
+
+# Quantum-specific knobs — ignored by classical runs.
+quantum_init_std: 0.01
+quantum_diff_method: backprop
+
+# System
+device: auto             # "cuda" | "cpu" | "auto"
+num_workers: 2
+strict_determinism: false
+
+# Paths
+data_dir: ./data_cache
+output_dir: ./runs
+
+# Default split for every run unless the matrix says otherwise.
+split: random

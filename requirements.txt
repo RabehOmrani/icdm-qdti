@@ -1,0 +1,25 @@
+# Core numerical / ML stack
+# Versions mirror the thesis software stack (Chapter 7.1) where practical.
+# Torch + PyG must be installed together matching your CUDA version; see README.
+torch>=2.1,<2.6
+torch-geometric>=2.4,<2.7
+
+# Quantum
+pennylane>=0.34,<0.42
+
+# Cheminformatics
+rdkit>=2023.09.1
+
+# Data / analysis
+numpy>=1.24,<2.2
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3
+
+# Config / CLI
+pyyaml>=6.0
+tqdm>=4.66
+
+# Plotting
+matplotlib>=3.7
+seaborn>=0.13
